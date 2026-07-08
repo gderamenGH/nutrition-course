@@ -1,0 +1,741 @@
+/* =========================================================
+   Курс нутрициологии — стили сайта
+   Тема: CSS custom properties + [data-theme] на <html>
+   ========================================================= */
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f7f9;
+  --bg-card: #ffffff;
+  --text: #1b232c;
+  --text-muted: #5a6570;
+  --border: #dde2e7;
+  --accent: #1d6f5e;
+  --accent-hover: #155647;
+  --accent-soft: #e4f2ee;
+  --link: #1d6f5e;
+  --header-bg: #ffffff;
+  --sidebar-bg: #f7f9fa;
+  --code-bg: #eef1f3;
+  --table-head-bg: #eef3f1;
+  --table-stripe: #f7f9fa;
+  --details-bg: #fbf8ee;
+  --details-border: #e8dfb8;
+  --shadow: 0 2px 10px rgba(20, 30, 40, 0.08);
+  --scrollbar: #c7cfd5;
+}
+
+html[data-theme="dark"] {
+  --bg: #14181c;
+  --bg-alt: #1b2126;
+  --bg-card: #1c2227;
+  --text: #e6eaed;
+  --text-muted: #9aa6b0;
+  --border: #2c343b;
+  --accent: #4fbfa0;
+  --accent-hover: #6ad0b3;
+  --accent-soft: #1e3530;
+  --link: #6ad0b3;
+  --header-bg: #171c20;
+  --sidebar-bg: #171c20;
+  --code-bg: #22282d;
+  --table-head-bg: #22302c;
+  --table-stripe: #1a2024;
+  --details-bg: #23271c;
+  --details-border: #3a3a26;
+  --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  --scrollbar: #3a444c;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.site-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.site-subtitle {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: normal;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 260px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+#search-input:focus {
+  border-color: var(--accent);
+}
+
+.search-results {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  z-index: 60;
+}
+
+.search-results.open { display: block; }
+
+.search-result-item {
+  display: block;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-result-item:last-child { border-bottom: none; }
+
+.search-result-item:hover,
+.search-result-item.active {
+  background: var(--accent-soft);
+}
+
+.search-result-module {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.search-result-heading {
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+.search-result-snippet {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.search-result-empty {
+  padding: 14px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+mark {
+  background: #ffe08a;
+  color: #1b232c;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover { background: var(--accent-soft); }
+
+/* ---------- Layout ---------- */
+
+.layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 62px;
+  height: calc(100vh - 62px);
+  overflow-y: auto;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-inner { padding: 16px; }
+
+.sidebar-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.toc-nav details {
+  margin-bottom: 4px;
+  border-radius: 8px;
+}
+
+.toc-nav summary {
+  cursor: pointer;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.toc-nav summary::-webkit-details-marker { display: none; }
+
+.toc-nav summary::before {
+  content: "▸";
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.toc-nav details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.toc-nav summary:hover,
+.toc-module.active-module > summary {
+  background: var(--accent-soft);
+}
+
+.toc-module-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.toc-sub {
+  list-style: none;
+  margin: 2px 0 8px 0;
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+}
+
+.toc-sub li { margin: 0; }
+
+.toc-sub a {
+  display: block;
+  padding: 5px 8px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.toc-sub a:hover,
+.toc-sub a.active {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.toc-sub .toc-h3 { padding-left: 8px; }
+.toc-sub .toc-h4 { padding-left: 20px; font-size: 0.79rem; }
+
+#content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 40px 80px;
+}
+
+/* ---------- Module content ---------- */
+
+.module {
+  max-width: 880px;
+  margin: 0 auto 60px;
+  padding-top: 10px;
+  scroll-margin-top: 76px;
+}
+
+.module + .module {
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+}
+
+.module h1 {
+  font-size: 1.9rem;
+  margin: 0 0 8px;
+  color: var(--text);
+  scroll-margin-top: 76px;
+}
+
+.module-intro p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: 4px 0;
+}
+
+.module h2 {
+  font-size: 1.35rem;
+  margin: 34px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent-soft);
+  color: var(--text);
+  scroll-margin-top: 76px;
+}
+
+.module h3 {
+  font-size: 1.1rem;
+  margin: 24px 0 10px;
+  color: var(--text);
+  scroll-margin-top: 76px;
+}
+
+.module h4 {
+  font-size: 1rem;
+  margin: 18px 0 8px;
+  color: var(--accent);
+  scroll-margin-top: 76px;
+}
+
+.module p, .module li { color: var(--text); }
+
+.module ul, .module ol {
+  padding-left: 1.4em;
+}
+
+.module li { margin: 4px 0; }
+
+.module hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+.module a {
+  color: var(--link);
+}
+
+.module strong { color: var(--text); }
+
+.module code {
+  background: var(--code-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.module pre {
+  background: var(--code-bg);
+  padding: 12px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.module pre code {
+  background: none;
+  padding: 0;
+}
+
+.module-ref-link {
+  border-bottom: 1px dashed var(--link);
+  text-decoration: none;
+}
+
+.module-ref-link:hover { border-bottom-style: solid; }
+
+/* Заключение научного редактора / статус-мета — как карточка */
+.module-intro table {
+  font-size: 0.88rem;
+}
+
+/* ---------- Таблицы ---------- */
+
+.module table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.92rem;
+  overflow-x: auto;
+  display: block;
+}
+
+.module table thead, .module table tbody { display: table; width: 100%; table-layout: fixed; }
+
+.module th, .module td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.module th {
+  background: var(--table-head-bg);
+  font-weight: 700;
+}
+
+.module tbody tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+/* ---------- Collapsible (details/summary) ---------- */
+
+.module details.collapsible {
+  background: var(--details-bg);
+  border: 1px solid var(--details-border);
+  border-radius: 10px;
+  margin: 22px 0;
+  padding: 4px 16px;
+}
+
+.module details.collapsible summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.module details.collapsible summary::-webkit-details-marker { display: none; }
+
+.module details.collapsible summary::before {
+  content: "▸";
+  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+  color: var(--accent);
+}
+
+.module details.collapsible[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.module details.collapsible summary h2 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.15rem;
+  display: inline;
+}
+
+.details-body { padding-bottom: 10px; }
+
+/* ---------- Пейджер модулей ---------- */
+
+.module-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+
+.module-pager a {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.88rem;
+  background: var(--bg-card);
+}
+
+.module-pager a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pager-next { text-align: right; }
+
+/* ---------- Мобильное меню ---------- */
+
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 60;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 45;
+}
+
+.sidebar-overlay.open { display: block; }
+
+/* ---------- Back to top ---------- */
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 40;
+}
+
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    padding-top: 56px;
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .mobile-toggle { display: block; }
+
+  #content { padding: 70px 18px 60px; }
+
+  .site-title { font-size: 1rem; }
+
+  .search-box { max-width: none; }
+
+  .header-controls { min-width: 0; }
+}
+
+@media (max-width: 560px) {
+  .module h1 { font-size: 1.5rem; }
+  .module h2 { font-size: 1.15rem; }
+  .module table { font-size: 0.82rem; }
+  .module-pager a { min-width: 100%; }
+  .pager-next { text-align: left; }
+}
+
+/* =========================================================
+   Раунд 3: формат «онлайн-платформа» (Coursera/Stepik)
+   Главная страница («Программа курса») + одна страница модуля за раз.
+   Переключение видимости — атрибут [hidden], управляется script.js
+   (клиентский роутинг по location.hash, без сервера и без fetch()).
+   ========================================================= */
+
+[hidden] { display: none !important; }
+
+.view { width: 100%; }
+
+/* При показе одного модуля за раз старое правило непрерывной прокрутки
+   (жирная граница + отступ у каждого "не первого" .module) больше не
+   нужно — предыдущий .module остаётся в DOM скрытым, но селектор
+   ".module + .module" всё равно бы сработал. Нейтрализуем через более
+   специфичный селектор с #id. */
+#view-modules .module + .module {
+  border-top: none;
+  padding-top: 10px;
+}
+
+/* ---------- Главная страница ---------- */
+
+.home-hero {
+  max-width: 820px;
+  margin: 10px auto 36px;
+  text-align: left;
+}
+
+.home-hero h1 {
+  font-size: 2rem;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
+.home-hero-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.module-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.module-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.module-card-num {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.module-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.module-card-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Панель модуля: хлебная крошка + "Модуль N из 20" ---------- */
+
+.module-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+.breadcrumb-home {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--link);
+}
+
+.breadcrumb-home:hover { border-bottom-style: solid; }
+
+.module-indicator {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-alt);
+}
+
+@media (max-width: 560px) {
+  .home-hero h1 { font-size: 1.5rem; }
+  .module-grid { grid-template-columns: 1fr; }
+}
